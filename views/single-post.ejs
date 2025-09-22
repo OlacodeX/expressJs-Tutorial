@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('includes/head')  %> 
+<body>
+    <%- include('includes/header')  %> 
+
+    <main>
+        <h1><%= post.title %></h1>
+        <article>
+            <small>Posted by <%= post.username %> on <%= new Date(post.created_at).getMonth() + 1 %>/<%= new Date(post.created_at).getDate() %>/<%= new Date(post.created_at).getFullYear() %> </small>
+            <div>
+                <%- filterUserHTML(post.body) %>
+            </div>
+        </article>
+        <% if (isAuthor) { %> 
+            <a href="/edit-post/<%= post.id %>" class="button">Edit</a>
+            <form style="display: inline;" action="/delete-post/<%= post.id %>" method="POST">
+                <button>Delete</button>
+            </form>
+            
+        <%}%>
+    </main> 
+    <%- include('includes/footer')  %> 
+</body>
+</html>

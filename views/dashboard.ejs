@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('includes/head')  %> 
+<body>
+    <%- include('includes/header')  %> 
+
+    <main>
+        <% if (posts.length > 0){ %> 
+            <h4>Hello, <%= user.username %> here are your posts</h4>
+        <% } else { %> 
+            <h4>Hello, <%= user.username %> you do not have any posts yet</h4>
+        <% } %> 
+        <ul>
+            <% posts.forEach(post => { %>
+                <li><a href="/posts/<%= post.id %>"><%= post.title %></a> on <%= new Date(post.created_at).getMonth() + 1 %>/<%= new Date(post.created_at).getDate() %>/<%= new Date(post.created_at).getFullYear() %></li>
+            <% }) %>
+        </ul>
+    </main>
+    <%- include('includes/footer')  %> 
+</body>
+</html>
